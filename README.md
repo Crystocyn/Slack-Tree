@@ -9,3 +9,4 @@ I made it with vs code and node.js
 ## Extra functions:
 1. !roll: rolls a d6 with emojis
 2. !coinflip: flips a coin
+3. !gift [optional hex code]: adds a gift to the gift tree @ https://tree.crystocyn.de
