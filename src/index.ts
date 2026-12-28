@@ -52,9 +52,12 @@ function getRandomHexColor(): string {
 
     app.message(/^!gift\s+(.+)/i, async ({ message, context, client, say }) => {
         const rawText = context.matches[1].trim();
-        const hexMatch = rawText.match(/#([0-9a-fA-F]{6})\b/);
-        const color = hexMatch ? `#${hexMatch[1]}` : getRandomHexColor();
-        const cleanMessage = rawText.replace(/#[0-9a-fA-F]{6}\b/, "").trim();
+        const hexMatch = rawText.match(/(?:#([0-9a-fA-F]{6})\b|:([0-9a-fA-F]{6}):)/);
+    const extractedHex = hexMatch ? (hexMatch[1] || hexMatch[2]) : null;
+    const color = extractedHex ? `#${extractedHex}` : getRandomHexColor();
+        const cleanMessage = rawText
+      .replace(/(?:#[0-9a-fA-F]{6}\b|:[0-9a-fA-F]{6}:)/, "")
+      .trim();
 
         if (!cleanMessage) {
             await say("Please provide a message for your gift.");
